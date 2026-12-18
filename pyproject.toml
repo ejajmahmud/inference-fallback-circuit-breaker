@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inference-fallback-circuit-breaker"
+version = "0.1.0"
+description = "Implements multi-provider LLM circuit breaking (closed/open/half-open) with HTTP 429 Retry-After parsing, exponential jitter backoff, and capability-preserving fallback routing"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+inference-fallback-circuit-breaker = "inference_fallback_circuit_breaker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["inference_fallback_circuit_breaker*"]
